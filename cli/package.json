@@ -1,0 +1,28 @@
+{
+  "name": "md2pdf-cli",
+  "version": "1.0.0",
+  "description": "命令行 Markdown 转 PDF/HTML 工具，复用现有渲染逻辑",
+  "type": "module",
+  "bin": {
+    "md2pdf": "./index.js"
+  },
+  "scripts": {
+    "start": "node index.js"
+  },
+  "keywords": [
+    "markdown",
+    "pdf",
+    "cli",
+    "converter"
+  ],
+  "dependencies": {
+    "commander": "^12.0.0",
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0",
+    "react-markdown": "^10.1.0",
+    "remark-gfm": "^4.0.1",
+    "chalk": "^5.3.0",
+    "jsdom": "^25.0.0",
+    "pdf-lib": "^1.17.1"
+  }
+}
