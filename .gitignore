@@ -27,10 +27,58 @@ dist-ssr
 .env
 .env.local
 .env.*.local
+.env.production
+.env.development
 
-# Screenshots and images
+# Uploaded files and generated PDFs (敏感内容)
+uploads/
+public/downloads/
+downloads/
+
+# Test files with potentially sensitive paths
+test-pdf-api.js
+
+# Screenshots and images (可能包含敏感业务信息)
 image/
 */image/
+screenshots/
+*.png
+*.jpg
+*.jpeg
+*.gif
+*.svg
+*.webp
+
+# Temporary files
+tmp/
+temp/
+*.tmp
+*.temp
+
+# OS files
+Thumbs.db
+.DS_Store
+desktop.ini
+
+# IDE files
+.idea/
+*.swp
+*.swo
+*~
+
+# Backup files
+*.bak
+*.backup
+*.old
 
 # Serena configuration
 .serena/
+
+# Claude configuration (可能包含个人设置)
+.claude/
+
+# Private notes and documents (可能包含敏感信息的测试文档)
+*.md
+!README.md
+private/
+docs/private/

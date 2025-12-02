@@ -5,10 +5,11 @@ interface HeaderProps {
   onExportPDF: () => void;
   onExportMD: () => void;
   onReset: () => void;
+  onUpload: () => void;
   isGenerating: boolean;
 }
 
-export const Header: React.FC<HeaderProps> = ({ onExportPDF, onExportMD, onReset, isGenerating }) => {
+export const Header: React.FC<HeaderProps> = ({ onExportPDF, onExportMD, onReset, onUpload, isGenerating }) => {
   return (
     <header className="h-16 bg-white border-b border-gray-200 flex items-center justify-between px-6 sticky top-0 z-50 shadow-sm">
       <div className="flex items-center gap-3">
@@ -22,6 +23,15 @@ export const Header: React.FC<HeaderProps> = ({ onExportPDF, onExportMD, onReset
       </div>
 
       <div className="flex items-center gap-2 sm:gap-3">
+        <button
+          onClick={onUpload}
+          className="flex items-center gap-2 px-3 py-2 text-sm font-medium text-gray-700 bg-white border border-gray-300 hover:bg-gray-50 rounded-lg transition-colors shadow-sm"
+          title="Upload Markdown file"
+        >
+          <FileText size={18} />
+          <span className="hidden sm:inline">Upload MD</span>
+        </button>
+
         <button
           onClick={onReset}
           className="p-2 text-gray-500 hover:text-gray-700 hover:bg-gray-100 rounded-lg transition-colors"
@@ -45,8 +55,8 @@ export const Header: React.FC<HeaderProps> = ({ onExportPDF, onExportMD, onReset
           onClick={onExportPDF}
           disabled={isGenerating}
           className={`flex items-center gap-2 px-4 py-2 text-sm font-medium text-white rounded-lg transition-all shadow-md
-            ${isGenerating 
-              ? 'bg-brand-400 cursor-not-allowed' 
+            ${isGenerating
+              ? 'bg-brand-400 cursor-not-allowed'
               : 'bg-brand-600 hover:bg-brand-700 hover:shadow-lg active:scale-95'
             }`}
           title="Export as PDF Document"
